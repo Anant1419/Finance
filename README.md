@@ -4,6 +4,8 @@ A real-time financial charts dashboard for **cryptocurrencies**, **fiat (FX) pai
 
 ![dashboard](https://img.shields.io/badge/stack-Flask%20%2B%20Lightweight%20Charts-4c7dff)
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Anant1419/Finance)
+
 ## Features
 
 - **Live quotes** — price + day change for a watchlist of crypto / FX / index assets, auto-refreshed every 30s.
