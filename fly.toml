@@ -1,0 +1,33 @@
+# Fly.io config. First run `fly launch --no-deploy` (it may rename the app to a
+# globally-unique name and set your org/region), then `fly deploy`.
+# Docs: https://fly.io/docs/reference/configuration/
+app = "finance-dashboard"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  WEB_CONCURRENCY = "2"
+  WEB_THREADS = "4"
+  LOG_LEVEL = "info"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/healthz"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  cpus = 1

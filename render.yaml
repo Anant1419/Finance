@@ -1,0 +1,21 @@
+# Render Blueprint — deploys the Docker image as a web service.
+# Usage: push this repo to GitHub, then in Render: New → Blueprint → pick the repo.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: finance-dashboard
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      # NOTE: don't set PORT here — Render injects its own PORT and the app
+      # binds to it (gunicorn reads $PORT). Setting it would break routing.
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: WEB_THREADS
+        value: "4"
+      - key: LOG_LEVEL
+        value: info

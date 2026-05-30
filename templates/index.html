@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◆</span>
+      <h1>Finance<span>Dash</span></h1>
+    </div>
+    <div class="search-wrap">
+      <input id="search" type="text" placeholder="Search any symbol — e.g. AAPL, BTC-USD, ^GSPC" autocomplete="off" />
+      <div id="search-results" class="search-results"></div>
+    </div>
+    <div class="status">
+      <span id="refresh-dot" class="dot"></span>
+      <span id="refresh-label">live</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Watchlist sidebar -->
+    <aside class="sidebar">
+      <div class="wl-group" data-group="Crypto"></div>
+      <div class="wl-group" data-group="Fiat (FX)"></div>
+      <div class="wl-group" data-group="Indexes &amp; Funds"></div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="content">
+      <section class="symbol-header">
+        <div class="sh-left">
+          <h2 id="sym-name">—</h2>
+          <span id="sym-ticker" class="ticker">—</span>
+        </div>
+        <div class="sh-right">
+          <span id="sym-price" class="price">—</span>
+          <span id="sym-change" class="change">—</span>
+        </div>
+      </section>
+
+      <section class="range-bar">
+        <div class="ranges" id="ranges">
+          <button data-range="1D">1D</button>
+          <button data-range="5D">5D</button>
+          <button data-range="1M" class="active">1M</button>
+          <button data-range="6M">6M</button>
+          <button data-range="YTD">YTD</button>
+          <button data-range="1Y">1Y</button>
+          <button data-range="5Y">5Y</button>
+          <button data-range="MAX">MAX</button>
+        </div>
+        <div class="chart-toggle">
+          <label><input type="checkbox" id="toggle-sma" checked /> SMA 20/50</label>
+        </div>
+      </section>
+
+      <section class="card price-card">
+        <div class="card-title">Price timeline</div>
+        <div id="price-chart" class="price-chart"></div>
+      </section>
+
+      <section class="analytics-grid">
+        <div class="card">
+          <div class="card-title">Daily returns (%)</div>
+          <canvas id="returns-chart"></canvas>
+        </div>
+        <div class="card">
+          <div class="card-title">Return distribution</div>
+          <canvas id="dist-chart"></canvas>
+        </div>
+        <div class="card stats-card">
+          <div class="card-title">Analytics</div>
+          <ul id="stats" class="stats"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
